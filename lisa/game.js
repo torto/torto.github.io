@@ -487,7 +487,61 @@ function drawEnding(t) {
   }
 }
 
+function drawTitle(t) {
+  const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  const g = ctx.createLinearGradient(0, 0, 0, 115);
+  g.addColorStop(0, '#0a1c5a'); g.addColorStop(0.35, '#1c5cb4'); g.addColorStop(0.75, '#2fa8d8'); g.addColorStop(1, '#5fe0c8');
+  R(0, 0, VW, 130, '#000'); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, 130);
+  for (let i = 0; i < 40; i++) if (i % 3 || Math.sin(t * 2 + i) > 0.2) R((i * 97) % VW, (i * 53) % 40, 1, 1, i % 5 ? '#cfe3ff' : '#ffffff');
+
+  const cloud = (x, y, k) => {
+    x = Math.round(x);
+    R(x, y + 8 * k, 44 * k, 10 * k, '#f4fbff'); R(x + 6 * k, y + 2 * k, 18 * k, 10 * k, '#ffffff');
+    R(x + 20 * k, y, 18 * k, 12 * k, '#ffffff'); R(x + 30 * k, y + 6 * k, 14 * k, 8 * k, '#f4fbff'); R(x, y + 16 * k, 44 * k, 3 * k, '#bcd9ee');
+  };
+  cloud(-14 + Math.sin(t * 0.3) * 3, 62, 1); cloud(6 + Math.sin(t * 0.25 + 1) * 3, 80, 1);
+  cloud(262 + Math.sin(t * 0.28) * 3, 58, 1); cloud(284 + Math.sin(t * 0.2 + 2) * 3, 78, 1);
+
+  const tri = (x, f, p, a) => Math.abs((((x * f + p) % 2) + 2) % 2 - 1) * a;
+  const back = x => 30 + tri(x, 0.012, 0.3, 28) + tri(x, 0.031, 1, 8);
+  const mid = x => 18 + tri(x, 0.017, 1.1, 26) + tri(x, 0.043, 0.4, 6);
+  const front = x => 8 + tri(x, 0.025, 0.6, 16);
+  for (let x = 0; x < VW; x += 2) {
+    const hb = back(x); R(x, Math.round(118 - hb), 2, Math.round(hb), '#3f93b8');
+    const hm = mid(x); R(x, Math.round(118 - hm), 2, Math.round(hm), mid(x + 2) > hm ? '#35c070' : '#1f8f58'); R(x, Math.round(118 - hm), 2, 1, '#8fe8a0');
+    const hf = front(x); R(x, Math.round(118 - hf), 2, Math.round(hf), front(x + 2) > hf ? '#4fd06a' : '#2fa650');
+  }
+
+  R(0, 112, VW, 24, '#58b83c');
+  for (let i = 0; i < 50; i++) R((i * 53) % VW, 114 + (i * 7) % 20, 1, 2, '#3f9a2c');
+  R(0, 128, VW, 52, '#e3a83e');
+  for (let i = 0; i < 90; i++) R((i * 37) % VW, 130 + (i * 23) % 50, 2, 1, i % 2 ? '#cf9230' : '#f0c25a');
+  for (let y = 140; y < 180; y += 2) { const w = Math.round((y - 140) * 1.4); R(0, y, w, 2, '#58b83c'); R(VW - w, y, w, 2, '#58b83c'); }
+
+  [[0, 96], [224, 96]].forEach(([fx, fw]) => {
+    R(fx, 114, fw, 3, '#a07840'); R(fx, 121, fw, 3, '#a07840');
+    for (let x = fx; x < fx + fw; x += 12) { R(x, 108, 4, 20, '#8a6234'); R(x, 108, 4, 2, '#b08848'); }
+  });
+  drawTree(ctx, { x: 0, y: 7, kind: 0 }, 0, 0);
+  drawTree(ctx, { x: 18, y: 7, kind: 1 }, 0, 0);
+
+  drawHouse(ctx, { x: 7.5, y: 5, w: 5, h: 4, roof: '#c9573a', wall: '#a8885a' }, 0, 0);
+
+  const peck = Math.round(Math.abs(Math.sin(t * 3)));
+  R(96, 134, 8, 6, '#f3e6d0'); R(102, 131 + peck, 4, 5, '#f3e6d0'); R(102, 130 + peck, 2, 1, '#d33'); R(106, 133 + peck, 2, 1, '#f0a030'); R(97, 140, 1, 2, '#f0a030'); R(101, 140, 1, 2, '#f0a030');
+  [104, 118].forEach(x => { R(x - 1, 151, 7, 2, '#a9742f'); R(x, 145, 5, 3, '#3fa84a'); R(x + 1, 148, 3, 3, '#d33a3a'); });
+  const dx = Math.round(196 + Math.sin(t * 1.5) * 10), dy = 160 - Math.round(Math.abs(Math.sin(t * 6)) * 2);
+  R(dx, dy + 3, 9, 5, '#d9a23c'); R(dx + 8, dy, 5, 5, '#e8b24a'); R(dx + 8, dy, 2, 3, '#8a5a1a'); R(dx + 12, dy + 2, 1, 1, '#222');
+  R(dx + 1, dy + 8, 2, 2, '#b8832a'); R(dx + 6, dy + 8, 2, 2, '#b8832a'); R(dx - 2, dy + 1, 3, 2, '#d9a23c');
+
+  const bob = Math.round(Math.sin(t * 3));
+  const sprite = (x, y, dir, style) => { ctx.save(); ctx.translate(x, y); ctx.scale(2, 2); drawChar(ctx, 0, 0, dir, 0, style); ctx.restore(); };
+  sprite(36, 116 + bob, 'right', PLAYER_STYLE);
+  sprite(248, 116, 'left', ME_STYLE);
+}
+
 function render(t) {
+  if (state === 'title') { drawTitle(t); return; }
   if (state === 'ending') { drawEnding(t); return; }
   const ox = Math.round(camX), oy = Math.round(camY);
   ctx.drawImage(groundLayer, ox, oy, VW, VH, 0, 0, VW, VH);

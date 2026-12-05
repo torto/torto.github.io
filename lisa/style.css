@@ -39,13 +39,22 @@ canvas#game { width: 100%; height: 100%; display: block; image-rendering: pixela
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 8);
   text-align: center; padding: calc(var(--u) * 20); color: #fff3d0;
 }
-#title { background: linear-gradient(#5fb0e8, #a8dc7a 70%, #6bb040); text-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 #4a2610; }
+#title { justify-content: flex-start; padding-top: calc(var(--u) * 12); text-shadow: none; }
+#logo { position: relative; }
+#logo::before, #logo::after { content: ""; position: absolute; width: calc(var(--u) * 14); height: calc(var(--u) * 7); background: #3e9a43; border: calc(var(--u) * 1) solid #1d5a34; border-radius: 100% 0 100% 0; }
+#logo::before { left: calc(var(--u) * -8); top: calc(var(--u) * 2); transform: rotate(-20deg); }
+#logo::after { right: calc(var(--u) * -8); bottom: calc(var(--u) * 6); transform: rotate(-30deg) scaleX(-1); }
+#title h1 { font-size: calc(var(--u) * 17); line-height: 1.05; text-transform: uppercase; color: #f6b92b; -webkit-text-stroke: calc(var(--u) * 4) #5a3008; paint-order: stroke fill; text-shadow: 0 calc(var(--u) * 2) 0 #5a3008, 0 calc(var(--u) * 4) 0 rgba(0, 0, 0, .25); letter-spacing: calc(var(--u) * 1); }
+#title .nm { display: block; font-size: calc(var(--u) * 28); color: inherit; }
+#menu { position: absolute; bottom: calc(var(--u) * 7); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 4); }
+#title .btn { min-width: calc(var(--u) * 80); color: #4a2610; }
+#title p.small { font-size: calc(var(--u) * 5.5); color: #4a2610; text-shadow: none; background: rgba(251, 227, 168, .85); padding: calc(var(--u) * 2) calc(var(--u) * 5); border: calc(var(--u) * 1) solid #8b4a1e; }
 #ending { justify-content: flex-start; padding-top: calc(var(--u) * 10); pointer-events: none; text-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 #4a2610; }
 #ending .btn { pointer-events: auto; position: absolute; bottom: calc(var(--u) * 8); }
 h1 { font-size: calc(var(--u) * 16); line-height: 1.1; }
+#ending .nm { color: #ffd43b; }
 .nm { color: #ffd43b; }
-#title p { font-size: calc(var(--u) * 8); max-width: 85%; }
-#title p.small { font-size: calc(var(--u) * 6); opacity: .9; }
+#title.hidden { display: none; }
 .btn {
   font: inherit; font-size: calc(var(--u) * 9); cursor: pointer;
   background: #f6d9a0; color: #4a2610; padding: calc(var(--u) * 4) calc(var(--u) * 12);
