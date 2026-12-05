@@ -72,3 +72,6 @@ h1 { font-size: calc(var(--u) * 16); line-height: 1.1; }
 #dpad [data-k=left] { left: 0; top: calc(var(--u) * 20); }
 #dpad [data-k=right] { right: 0; top: calc(var(--u) * 20); }
 #actBtn { position: absolute; right: calc(var(--u) * 10); bottom: calc(var(--u) * 16); width: calc(var(--u) * 28); height: calc(var(--u) * 28); font-size: calc(var(--u) * 14); }
+
+#muteBtn { position: absolute; top: calc(var(--u) * 5); left: calc(var(--u) * 5); z-index: 20; font: inherit; font-size: calc(var(--u) * 8); cursor: pointer; background: #f6d9a0; color: #4a2610; border: calc(var(--u) * 1.5) solid #8b4a1e; padding: calc(var(--u) * 1.5) calc(var(--u) * 4); }
+#hud:not(.hidden) ~ #muteBtn { top: calc(var(--u) * 28); }
