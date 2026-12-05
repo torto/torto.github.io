@@ -1,0 +1,65 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1c2a1a; overflow: hidden; touch-action: none; user-select: none; }
+body { display: flex; align-items: center; justify-content: center; font-family: "Courier New", monospace; font-weight: bold; }
+
+#wrap { position: relative; width: 640px; height: 360px; --u: 2px; font-size: calc(var(--u) * 8); background: #000; overflow: hidden; }
+canvas#game { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.hidden { display: none !important; }
+
+.panel {
+  background: #f6d9a0; color: #4a2610;
+  border: calc(var(--u) * 2) solid #8b4a1e; outline: calc(var(--u) * 1) solid #4a2610;
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  font-size: calc(var(--u) * 7);
+}
+#hud { position: absolute; inset: calc(var(--u) * 5) calc(var(--u) * 5) auto calc(var(--u) * 5); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+#hudTitle { font-size: calc(var(--u) * 6); opacity: .75; }
+
+#dialog {
+  position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 8);
+  min-height: calc(var(--u) * 52);
+  background: #fbe3a8; color: #4a2610;
+  border: calc(var(--u) * 3) solid #8b4a1e; outline: calc(var(--u) * 1) solid #4a2610;
+  padding: calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8);
+  display: flex; gap: calc(var(--u) * 8); z-index: 5; cursor: pointer;
+}
+#dName {
+  position: absolute; top: calc(var(--u) * -13); left: calc(var(--u) * 6);
+  background: #8b4a1e; color: #fff3d0; padding: calc(var(--u) * 2) calc(var(--u) * 6);
+  font-size: calc(var(--u) * 7);
+}
+#portrait { width: calc(var(--u) * 16 * 2.8); height: calc(var(--u) * 14 * 2.8); flex: none; image-rendering: pixelated; background: #cfe9ff; border: calc(var(--u) * 1.5) solid #8b4a1e; }
+#portrait.hidden { display: none; }
+#dText { flex: 1; font-size: calc(var(--u) * 8); line-height: 1.35; }
+#dNext { position: absolute; right: calc(var(--u) * 6); bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 7); animation: blink .8s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#title, #ending {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 8);
+  text-align: center; padding: calc(var(--u) * 20); color: #fff3d0;
+}
+#title { background: linear-gradient(#5fb0e8, #a8dc7a 70%, #6bb040); text-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 #4a2610; }
+#ending { justify-content: flex-start; padding-top: calc(var(--u) * 10); pointer-events: none; text-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 #4a2610; }
+#ending .btn { pointer-events: auto; position: absolute; bottom: calc(var(--u) * 8); }
+h1 { font-size: calc(var(--u) * 16); line-height: 1.1; }
+.nm { color: #ffd43b; }
+#title p { font-size: calc(var(--u) * 8); max-width: 85%; }
+#title p.small { font-size: calc(var(--u) * 6); opacity: .9; }
+.btn {
+  font: inherit; font-size: calc(var(--u) * 9); cursor: pointer;
+  background: #f6d9a0; color: #4a2610; padding: calc(var(--u) * 4) calc(var(--u) * 12);
+  border: calc(var(--u) * 2) solid #8b4a1e; outline: calc(var(--u) * 1) solid #4a2610; text-shadow: none;
+}
+.btn:hover { background: #ffe9b8; }
+
+#touch { display: none; position: absolute; inset: auto 0 0 0; height: 45%; z-index: 4; pointer-events: none; }
+@media (pointer: coarse) { #touch:not(.hidden) { display: block; } }
+#touch button { pointer-events: auto; font: inherit; background: rgba(246, 217, 160, .75); color: #4a2610; border: calc(var(--u) * 1.5) solid #8b4a1e; border-radius: 50%; touch-action: none; }
+#dpad { position: absolute; left: calc(var(--u) * 6); bottom: calc(var(--u) * 6); width: calc(var(--u) * 60); height: calc(var(--u) * 60); }
+#dpad button { position: absolute; width: calc(var(--u) * 20); height: calc(var(--u) * 20); font-size: calc(var(--u) * 9); }
+#dpad [data-k=up] { left: calc(var(--u) * 20); top: 0; }
+#dpad [data-k=down] { left: calc(var(--u) * 20); bottom: 0; }
+#dpad [data-k=left] { left: 0; top: calc(var(--u) * 20); }
+#dpad [data-k=right] { right: 0; top: calc(var(--u) * 20); }
+#actBtn { position: absolute; right: calc(var(--u) * 10); bottom: calc(var(--u) * 16); width: calc(var(--u) * 28); height: calc(var(--u) * 28); font-size: calc(var(--u) * 14); }

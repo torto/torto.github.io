@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Happy Birthday, Lisa!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="320" height="180"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="panel" id="hudLeft">
+        <div id="hudTitle">Special Day</div>
+        <div id="hudCount">Wishes: 0/7</div>
+      </div>
+      <div class="panel" id="hudClock">9:00 am</div>
+    </div>
+
+    <div id="dialog" class="hidden">
+      <div id="dName"></div>
+      <canvas id="portrait" width="16" height="14"></canvas>
+      <div id="dText"></div>
+      <div id="dNext">&#9660;</div>
+    </div>
+
+    <div id="title">
+      <h1>Happy Birthday, <span class="nm">Lisa</span>!</h1>
+      <p>Today is all yours. Explore the village, talk to everyone and find your gift.</p>
+      <p class="small">Arrows / WASD: walk &nbsp;|&nbsp; E / Space / Enter: talk</p>
+      <button id="startBtn" class="btn">Start</button>
+    </div>
+
+    <div id="ending" class="hidden">
+      <h1>Happy Birthday, <span class="nm">Lisa</span>!</h1>
+      <button id="againBtn" class="btn">Play again</button>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div id="dpad">
+        <button data-k="up">&#9650;</button>
+        <button data-k="left">&#9664;</button>
+        <button data-k="right">&#9654;</button>
+        <button data-k="down">&#9660;</button>
+      </div>
+      <button id="actBtn">A</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
