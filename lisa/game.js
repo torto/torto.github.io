@@ -361,8 +361,11 @@ function updateClock() {
 const music = new Audio(encodeURI('The Goo Goo Dolls - Iris.mp3'));
 music.loop = true; music.volume = 0.4;
 const muteBtn = document.getElementById('muteBtn');
-function setMuted(m) { music.muted = m; muteBtn.textContent = m ? '\u266A\u2715' : '\u266A'; }
-muteBtn.addEventListener('click', () => setMuted(!music.muted));
+function setMuted(m) {
+  music.muted = m;
+  if (muteBtn) muteBtn.textContent = m ? '\u266A\u2715' : '\u266A';
+}
+if (muteBtn) muteBtn.addEventListener('click', () => setMuted(!music.muted));
 window.addEventListener('keydown', e => { if (e.code === 'KeyM') setMuted(!music.muted); });
 
 function startGame() {
