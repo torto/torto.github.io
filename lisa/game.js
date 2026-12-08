@@ -358,7 +358,7 @@ function updateClock() {
   el('hudClock').textContent = ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm');
 }
 
-const music = new Audio(encodeURI('Olivia Dean - Man I Need.mp3'));
+const music = new Audio(encodeURI('The Goo Goo Dolls - Iris.mp3'));
 music.loop = true; music.volume = 0.4;
 const muteBtn = document.getElementById('muteBtn');
 function setMuted(m) { music.muted = m; muteBtn.textContent = m ? '\u266A\u2715' : '\u266A'; }
